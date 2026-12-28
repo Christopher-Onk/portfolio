@@ -6,7 +6,6 @@ export const contact = {
   phoneLabel: '+241 074 89 16 83',
   phone: '+24174891683',
   whatsapp: '24174891683',
-  cv: 'assets/cv-karl-christopher-obanga-ngolissa.pdf',
 };
 
 // Adresse du site en ligne (sans barre finale). Elle active l'image de partage pour WhatsApp, LinkedIn, etc.
@@ -92,11 +91,11 @@ export const fr = {
     title: 'Je connais chaque couche entre la prise et l’écran',
     intro: "Quand une application est lente, la cause peut être un câble, un droit d'accès ou une requête. Je sais chercher aux trois endroits.",
     layers: [
-      { name: 'Câble', text: 'Suivi des travaux de fibre optique, de baies informatiques, de câblage et de vidéosurveillance.', tools: 'Fibre, antennes Ubiquiti, CCTV' },
+      { name: 'Câble', text: 'Suivi des travaux de fibre optique, de baies informatiques, de câblage et de vidéosurveillance.', tools: 'Ubiquiti, fibre optique, CCTV' },
       { name: 'Réseau', text: 'Configuration et dépannage du réseau, du Wi-Fi et des imprimantes partagées.', tools: 'TCP/IP, DNS, DHCP' },
       { name: 'Postes et comptes', text: "Déploiement des postes, rattachement au domaine, droits d'accès, et sensibilisation des utilisateurs au phishing.", tools: 'Windows, Active Directory, Office 365' },
       { name: 'Données', text: 'Modélisation des bases, sauvegardes et tableaux de bord pour décider.', tools: 'PostgreSQL, MySQL, MongoDB, Power BI' },
-      { name: 'Automatisation', text: "Suppression des saisies répétitives et intégration de l'intelligence artificielle dans les processus.", tools: 'Python, machine learning, IA générative' },
+      { name: 'Automatisation', text: "Suppression des saisies répétitives et intégration de l'intelligence artificielle dans les processus.", tools: 'Python, ChatGPT, Claude, machine learning' },
       { name: 'Application', text: 'Développement complet, du modèle de données à la mise en ligne.', tools: 'Next.js, React, Node.js, Laravel, Docker' },
       { name: 'Interface', text: "Des écrans clairs, conçus d'abord pour le téléphone et pour les connexions instables.", tools: 'HTML, CSS, JavaScript, PWA' },
     ],
@@ -105,7 +104,7 @@ export const fr = {
     title: 'Parcours',
     jobsTitle: 'Expérience',
     jobs: [
-      { when: "Depuis février 2026", role: 'Ingénieur IT support et administrateur réseau', where: 'Human Resource Service Gabon (HSD), en mission à Owendo Mineral Port', text: "Support sur site et à distance, comptes et droits d'accès, sauvegardes, supervision des travaux réseau et de la vidéosurveillance, gestion de la flotte de cartes SIM et réduction de ses coûts." },
+      { when: "Depuis février 2026", role: 'Ingénieur IT support, assistant informatique et administrateur système', where: 'Human Resource Service Gabon (HSD), en mission à Owendo Mineral Port', text: "Support sur site et à distance, comptes et droits d'accès, sauvegardes, supervision des travaux réseau et de la vidéosurveillance, gestion de la flotte de cartes SIM et réduction de ses coûts." },
       { when: 'Février 2025 à février 2026', role: 'Stagiaire IT support, un an', where: 'Owendo Mineral Port, groupe Arise', text: 'Assistance de premier niveau, installation des postes, migration vers le domaine Active Directory, configuration réseau et maintenance préventive.' },
     ],
     eduTitle: 'Formation',
@@ -127,7 +126,7 @@ export const fr = {
     copy: "Copier l'adresse",
     copied: 'Adresse copiée',
     copyFail: 'Copie impossible : sélectionnez l’adresse',
-    cv: 'Télécharger le CV (PDF)',
+    cv: 'Voir le CV',
     place: 'Libreville, Gabon',
   },
 };
@@ -204,11 +203,11 @@ export const en = {
     title: 'I know every layer between the socket and the screen',
     intro: 'When an application is slow, the cause may be a cable, an access right or a query. I know how to look in all three places.',
     layers: [
-      { name: 'Cable', text: 'Oversight of fibre optic, server rack, cabling and video surveillance works.', tools: 'Fibre, Ubiquiti antennas, CCTV' },
+      { name: 'Cable', text: 'Oversight of fibre optic, server rack, cabling and video surveillance works.', tools: 'Ubiquiti, fibre optics, CCTV' },
       { name: 'Network', text: 'Configuration and troubleshooting of networks, Wi-Fi and shared printers.', tools: 'TCP/IP, DNS, DHCP' },
       { name: 'Devices and accounts', text: 'Workstation deployment, domain enrolment, access rights, and phishing awareness for users.', tools: 'Windows, Active Directory, Office 365' },
       { name: 'Data', text: 'Database design, backups and dashboards that support decisions.', tools: 'PostgreSQL, MySQL, MongoDB, Power BI' },
-      { name: 'Automation', text: 'Removing repetitive data entry and bringing artificial intelligence into business processes.', tools: 'Python, machine learning, generative AI' },
+      { name: 'Automation', text: 'Removing repetitive data entry and bringing artificial intelligence into business processes.', tools: 'Python, ChatGPT, Claude, machine learning' },
       { name: 'Application', text: 'Full development, from the data model to going live.', tools: 'Next.js, React, Node.js, Laravel, Docker' },
       { name: 'Interface', text: 'Clear screens, designed first for phones and unstable connections.', tools: 'HTML, CSS, JavaScript, PWA' },
     ],
@@ -217,7 +216,7 @@ export const en = {
     title: 'Background',
     jobsTitle: 'Experience',
     jobs: [
-      { when: 'Since February 2026', role: 'IT support engineer and network administrator', where: 'Human Resource Service Gabon (HSD), on assignment at Owendo Mineral Port', text: 'On-site and remote support, accounts and access rights, backups, oversight of network and video surveillance works, management of the SIM card fleet and reduction of its costs.' },
+      { when: 'Since February 2026', role: 'IT support engineer, IT assistant and system administrator', where: 'Human Resource Service Gabon (HSD), on assignment at Owendo Mineral Port', text: 'On-site and remote support, accounts and access rights, backups, oversight of network and video surveillance works, management of the SIM card fleet and reduction of its costs.' },
       { when: 'February 2025 to February 2026', role: 'IT support intern, one year', where: 'Owendo Mineral Port, Arise Group', text: 'First-level support, workstation installation, migration to the Active Directory domain, network configuration and preventive maintenance.' },
     ],
     eduTitle: 'Education',
@@ -239,7 +238,7 @@ export const en = {
     copy: 'Copy address',
     copied: 'Address copied',
     copyFail: 'Copy failed: please select the address',
-    cv: 'Download my CV (PDF, in French)',
+    cv: 'View my CV',
     place: 'Libreville, Gabon',
   },
 };

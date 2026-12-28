@@ -1,13 +1,28 @@
 // Génère dist/ (français à la racine, anglais dans /en). Aucune dépendance.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { contact, en, fr, siteUrl } from './src/content.mjs';
+import { cvEn, cvFr } from './src/cv.mjs';
 
 // « --web » ajoute la politique de sécurité, incompatible avec l'ouverture par double-clic.
 const web = process.argv.includes('--web');
 
+const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
+
 const esc = (s) =>
-  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '’');
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '’').replace(/ ([;:!?])/g, '\u00a0$1');
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+// Logos officiels. Un nom absent de cette liste (protocole, méthode) s'affiche en texte seul.
+const logos = {
+  HTML: 'html', CSS: 'css', JavaScript: 'javascript', TypeScript: 'typescript', JEE: 'java', PHP: 'php', Python: 'python',
+  React: 'react', 'React.js': 'react', 'Next.js': 'nextjs', 'Node.js': 'nodejs', Laravel: 'laravel', Astro: 'astro', PWA: 'pwa',
+  Docker: 'docker', Kubernetes: 'kubernetes', Git: 'git', Supabase: 'supabase',
+  PostgreSQL: 'postgresql', MySQL: 'mysql', MongoDB: 'mongodb', 'Power BI': 'powerbi',
+  Windows: 'windows', 'Windows Server': 'windows', Linux: 'linux', 'Active Directory': 'microsoft',
+  'Office 365': 'microsoft365', 'Microsoft Office 365': 'microsoft365', Ubiquiti: 'ubiquiti', SAP: 'sap', ChatGPT: 'openai', Claude: 'claude',
+};
+const tech = (names, root) =>
+  `<ul class="tech">${names.split(', ').map((n) => `<li>${logos[n] ? `<img src="${root}assets/logos/${logos[n]}.svg" width="20" height="20" alt="" decoding="async">` : ''}${esc(n)}</li>`).join('')}</ul>`;
 
 const picture = (p, root, sizes) =>
   `<img src="${root}assets/${p.id}.webp" srcset="${root}assets/${p.id}-800.webp 800w, ${root}assets/${p.id}.webp ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" loading="lazy" decoding="async">`;
@@ -24,7 +39,7 @@ const project = (p, t, root, big) => `
           <p>${esc(p.problem)}</p>
           <p>${esc(p.answer)}</p>
           ${p.points ? `<ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-          <p class="stack"><span>${esc(t.work.built)}</span> ${esc(p.stack)}</p>
+          <div class="stack"><span>${esc(t.work.built)}</span>${tech(p.stack, root)}</div>
           ${p.link ? `<p><a class="link" href="${attr(p.link.href)}" rel="noopener" target="_blank">${esc(p.link.label)}<span class="sr"> ${esc(t.newTab)}</span></a></p>` : ''}
         </div>
       </article>`;
@@ -57,7 +72,7 @@ function page(t) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  ${web ? `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  ${web ? `<meta http-equiv="Content-Security-Policy" content="${csp}">
   <meta name="referrer" content="strict-origin-when-cross-origin">` : ''}
   <title>${esc(t.title)}</title>
   <meta name="description" content="${esc(t.description)}">
@@ -129,7 +144,7 @@ function page(t) {
         ${t.skills.layers.map((l, i) => `<li class="layer l${i + 1}">
           <h3>${esc(l.name)}</h3>
           <p>${esc(l.text)}</p>
-          <p class="tools">${esc(l.tools)}</p>
+          <div class="tools">${tech(l.tools, root)}</div>
         </li>`).join('\n        ')}
       </ol>
     </section>
@@ -166,7 +181,7 @@ function page(t) {
         <p class="lead">${esc(t.contact.text)}</p>
         <div class="actions">
           <a class="btn btn-yellow" href="${attr(wa)}" target="_blank" rel="noopener">${esc(t.contact.whatsapp)}<span class="sr"> ${esc(t.newTab)}</span></a>
-          <a class="btn btn-line" href="${root}${contact.cv}" download>${esc(t.contact.cv)}</a>
+          <a class="btn btn-line" href="cv/index.html">${esc(t.contact.cv)}</a>
         </div>
       </div>
       <address>
@@ -184,13 +199,65 @@ function page(t) {
 `.replace(/^\s*\n/gm, '');
 }
 
+function cvPage(t, c) {
+  const root = t.lang === 'fr' ? '../' : '../../';
+  const other = t.lang === 'fr' ? '../en/cv/index.html' : '../../cv/index.html';
+  const block = (title, body) => `<section><h2>${esc(title)}</h2>${body}</section>`;
+  return `<!DOCTYPE html>
+<html lang="${t.lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  ${web ? `<meta http-equiv="Content-Security-Policy" content="${csp}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">` : ''}
+  <title>${esc(c.title)}</title>
+  <meta name="description" content="${esc(t.description)}">
+  <meta name="theme-color" content="#141b34">
+  <link rel="canonical" href="${siteUrl}${t.lang === 'fr' ? '/cv/' : '/en/cv/'}">
+  <link rel="alternate" hreflang="fr" href="${siteUrl}/cv/">
+  <link rel="alternate" hreflang="en" href="${siteUrl}/en/cv/">
+  <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${root}style.css">
+</head>
+<body class="cv-body" data-print="${esc(c.print)}">
+  <nav class="cv-nav" aria-label="${esc(t.nav.label)}">
+    <a href="../index.html">${esc(c.back)}</a>
+    <a href="${other}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a>
+  </nav>
+  <main class="cv">
+    <header>
+      <h1>Karl Christopher Obanga Ngolissa</h1>
+      <p class="cv-roles">${c.roles.map(esc).join(' | ')}</p>
+      <ul class="cv-contact"><li><a href="tel:${contact.phone}">${contact.phoneLabel}</a></li><li><a href="mailto:${contact.email}">${contact.email}</a></li><li>${esc(c.place)}</li></ul>
+    </header>
+    <div class="cv-main">
+      ${block(c.profileTitle, c.profile.map((p) => `<p>${esc(p)}</p>`).join(''))}
+      ${block(c.jobsTitle, c.jobs.map((j) => `<article><h3>${esc(j.role)}</h3><p class="cv-where">${esc(j.where)}<br>${esc(j.when)}</p><ul>${j.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></article>`).join(''))}
+    </div>
+    <div class="cv-side">
+      ${block(c.eduTitle, `<ul class="cv-edu">${c.edu.map(([a, b]) => `<li><strong>${esc(a)}</strong>${b ? `<span>${esc(b)}</span>` : ''}</li>`).join('')}</ul>`)}
+      ${block(c.skillsTitle, c.skills.map((s) => `<h3>${esc(s.name)}</h3>${tech(s.tech, root)}${s.text ? `<p>${esc(s.text)}</p>` : ''}`).join(''))}
+      ${block(c.langTitle, `<ul>${c.langs.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`)}
+      ${block(c.qualTitle, `<p>${esc(c.qual)}</p>`)}
+      ${block(c.hobbyTitle, `<p>${esc(c.hobby)}</p>`)}
+    </div>
+  </main>
+</body>
+</html>
+`.replace(/^\s*\n/gm, '');
+}
+
 rmSync('dist', { recursive: true, force: true });
-mkdirSync('dist/en', { recursive: true });
+mkdirSync('dist/cv', { recursive: true });
+mkdirSync('dist/en/cv', { recursive: true });
 cpSync('src/assets', 'dist/assets', { recursive: true });
 cpSync('src/fonts', 'dist/fonts', { recursive: true });
 cpSync('src/style.css', 'dist/style.css');
 cpSync('src/script.js', 'dist/script.js');
 writeFileSync('dist/index.html', page(fr));
 writeFileSync('dist/en/index.html', page(en));
+writeFileSync('dist/cv/index.html', cvPage(fr, cvFr));
+writeFileSync('dist/en/cv/index.html', cvPage(en, cvEn));
 if (web) writeFileSync('dist/.nojekyll', '');
 console.log('Site généré dans dist/');
