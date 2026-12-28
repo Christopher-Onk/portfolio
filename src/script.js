@@ -23,17 +23,24 @@ if (button && navigator.clipboard) {
   });
 }
 
-// Signale dans le menu la section en cours de lecture.
-const links = new Map(
-  [...document.querySelectorAll('.bar a')].map((a) => [document.querySelector(a.hash), a]),
-);
+// Referme le menu du téléphone après un choix ou avec Échap.
+const burger = document.querySelector('.burger');
+burger.addEventListener('click', (e) => { if (e.target.closest('nav a')) burger.open = false; });
+burger.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && burger.open) { burger.open = false; burger.firstElementChild.focus(); }
+});
+
+// Signale dans les menus la section en cours de lecture.
+const links = [...document.querySelectorAll('header nav a')];
 const observer = new IntersectionObserver(
   (entries) => {
     for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) links.get(target).setAttribute('aria-current', 'true');
-      else links.get(target).removeAttribute('aria-current');
+      for (const a of links.filter((a) => a.hash === `#${target.id}`)) {
+        if (isIntersecting) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
     }
   },
   { rootMargin: '-45% 0px -55% 0px' },
 );
-for (const section of links.keys()) observer.observe(section);
+for (const section of document.querySelectorAll('main > section')) observer.observe(section);

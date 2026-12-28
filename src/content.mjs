@@ -6,6 +6,7 @@ export const contact = {
   phoneLabel: '+241 074 89 16 83',
   phone: '+24174891683',
   whatsapp: '24174891683',
+  github: 'https://github.com/Christopher-Onk',
 };
 
 // Adresse du site en ligne (sans barre finale). Elle active l'image de partage pour WhatsApp, LinkedIn, etc.
@@ -23,21 +24,20 @@ export const fr = {
     "Ingénieur IT support et développeur web à Libreville, Gabon. Réseaux, postes et comptes d'un site portuaire, et applications web conçues pour des métiers réels.",
   skip: 'Aller au contenu',
   newTab: '(nouvel onglet)',
-  nav: { work: 'Réalisations', skills: 'Savoir-faire', path: 'Parcours', contact: 'Contact', label: 'Navigation principale' },
+  nav: { skills: 'Savoir-faire', work: 'Réalisations', path: 'Parcours', company: 'Axiora Digital', contact: 'Contact', label: 'Navigation principale', menu: 'Menu' },
   other: { label: 'English', short: 'EN', lang: 'en' },
   hero: {
+    role: 'Ingénieur IT et développeur web',
     line1: 'Du câble',
     line2: "à l'interface",
-    text:
-      "Je suis ingénieur IT et développeur web à Libreville. Je maintiens les réseaux et les postes d'un site portuaire, et je conçois des applications pour des métiers qui travaillent encore sur papier ou sur tableur.",
-    primary: 'Voir les réalisations',
-    secondary: 'Me contacter',
+    text: "Je maintiens les réseaux et les postes d'un site portuaire à Libreville, et je conçois des applications pour des métiers qui travaillent encore sur papier ou sur tableur.",
+    primary: 'Voir mes projets',
+    cv: 'Voir le CV',
     alt: 'Portrait de Karl Christopher Obanga Ngolissa en costume bleu marine et chemise blanche',
   },
   work: {
     title: 'Cinq outils, cinq problèmes concrets',
     intro: "Un port, la route, une entreprise, un budget personnel. Chaque projet part d'une situation précise au Gabon.",
-    built: 'Conçu avec',
     items: [
       {
         id: 'portops', name: 'PortOps Manpower', sector: 'Opérations portuaires', w: 1351, h: 800,
@@ -89,19 +89,16 @@ export const fr = {
   },
   skills: {
     title: 'Je connais chaque couche entre la prise et l’écran',
-    intro: "Quand une application est lente, la cause peut être un câble, un droit d'accès ou une requête. Je sais chercher aux trois endroits.",
-    layers: [
-      { name: 'Câble', text: 'Suivi des travaux de fibre optique, de baies informatiques, de câblage et de vidéosurveillance.', tools: 'Ubiquiti, fibre optique, CCTV' },
-      { name: 'Réseau', text: 'Configuration et dépannage du réseau, du Wi-Fi et des imprimantes partagées.', tools: 'TCP/IP, DNS, DHCP' },
-      { name: 'Postes et comptes', text: "Déploiement des postes, rattachement au domaine, droits d'accès, et sensibilisation des utilisateurs au phishing.", tools: 'Windows, Active Directory, Office 365' },
-      { name: 'Données', text: 'Modélisation des bases, sauvegardes et tableaux de bord pour décider.', tools: 'PostgreSQL, MySQL, MongoDB, Power BI' },
-      { name: 'Automatisation', text: "Suppression des saisies répétitives et intégration de l'intelligence artificielle dans les processus.", tools: 'Python, ChatGPT, Claude, machine learning' },
-      { name: 'Application', text: 'Développement complet, du modèle de données à la mise en ligne.', tools: 'Next.js, React, Node.js, Laravel, Docker' },
-      { name: 'Interface', text: "Des écrans clairs, conçus d'abord pour le téléphone et pour les connexions instables.", tools: 'HTML, CSS, JavaScript, PWA' },
+    text: "Quand une application est lente, la cause peut être un câble, un droit d'accès ou une requête. Je sais chercher aux trois endroits.",
+    next: 'Voir les projets',
+    groups: [
+      { name: 'Réseau et postes', text: "Fibre, câblage, Wi-Fi, vidéosurveillance, comptes et droits d'accès, support aux utilisateurs.", tech: 'Windows Server, Active Directory, Linux, Ubiquiti, Office 365, SAP' },
+      { name: 'Données, IA et mise en ligne', text: 'Modélisation des bases, sauvegardes, tableaux de bord et automatisation des saisies répétitives.', tech: 'PostgreSQL, MySQL, MongoDB, Power BI, Python, ChatGPT, Claude, Docker, Kubernetes, Git' },
+      { name: 'Applications web', text: "Développement complet, d'abord pour le téléphone et les connexions instables.", tech: 'HTML, CSS, JavaScript, TypeScript, React, Next.js, Node.js, Laravel, PHP, Astro' },
     ],
   },
   path: {
-    title: 'Parcours',
+    title: 'Expérience et formation',
     jobsTitle: 'Expérience',
     jobs: [
       { when: "Depuis février 2026", role: 'Ingénieur IT support, assistant informatique et administrateur système', where: 'Human Resource Service Gabon (HSD), en mission à Owendo Mineral Port', text: "Support sur site et à distance, comptes et droits d'accès, sauvegardes, supervision des travaux réseau et de la vidéosurveillance, gestion de la flotte de cartes SIM et réduction de ses coûts." },
@@ -119,6 +116,8 @@ export const fr = {
     langs: 'Français (langue maternelle), anglais et espagnol (niveau intermédiaire).',
   },
   contact: {
+    rights: 'Tous droits réservés.',
+    made: 'Conçu et développé à Libreville',
     title: 'Parlons de votre projet ou de votre équipe',
     text: 'Un poste à pourvoir, un parc à remettre en ordre, une application à créer : dites-moi où ça bloque.',
     whatsapp: 'Écrire sur WhatsApp',
@@ -128,6 +127,9 @@ export const fr = {
     copyFail: 'Copie impossible : sélectionnez l’adresse',
     cv: 'Voir le CV',
     place: 'Libreville, Gabon',
+    mail: 'E-mail',
+    phone: 'Téléphone',
+    based: 'Basé à',
   },
 };
 
@@ -138,21 +140,20 @@ export const en = {
     'IT support engineer and web developer in Libreville, Gabon. Networks, workstations and accounts for a port site, and web applications designed for real jobs.',
   skip: 'Skip to content',
   newTab: '(new tab)',
-  nav: { work: 'Work', skills: 'Skills', path: 'Background', contact: 'Contact', label: 'Main navigation' },
+  nav: { skills: 'Expertise', work: 'Work', path: 'Background', company: 'Axiora Digital', contact: 'Contact', label: 'Main navigation', menu: 'Menu' },
   other: { label: 'Français', short: 'FR', lang: 'fr' },
   hero: {
+    role: 'IT engineer and web developer',
     line1: 'From cable',
     line2: 'to interface',
-    text:
-      'I am an IT engineer and web developer in Libreville, Gabon. I maintain the networks and workstations of a port site, and I design applications for teams that still run on paper or spreadsheets.',
-    primary: 'See my work',
-    secondary: 'Get in touch',
+    text: 'I maintain the networks and workstations of a port site in Libreville, Gabon, and I design applications for teams that still run on paper or spreadsheets.',
+    primary: 'View my work',
+    cv: 'View my CV',
     alt: 'Portrait of Karl Christopher Obanga Ngolissa in a navy suit and white shirt',
   },
   work: {
     title: 'Five tools for five concrete problems',
     intro: 'A port, the road, a company, a personal budget. Each project starts from a specific situation in Gabon.',
-    built: 'Built with',
     items: [
       {
         ...fr.work.items[0], sector: 'Port operations',
@@ -201,19 +202,16 @@ export const en = {
   },
   skills: {
     title: 'I know every layer between the socket and the screen',
-    intro: 'When an application is slow, the cause may be a cable, an access right or a query. I know how to look in all three places.',
-    layers: [
-      { name: 'Cable', text: 'Oversight of fibre optic, server rack, cabling and video surveillance works.', tools: 'Ubiquiti, fibre optics, CCTV' },
-      { name: 'Network', text: 'Configuration and troubleshooting of networks, Wi-Fi and shared printers.', tools: 'TCP/IP, DNS, DHCP' },
-      { name: 'Devices and accounts', text: 'Workstation deployment, domain enrolment, access rights, and phishing awareness for users.', tools: 'Windows, Active Directory, Office 365' },
-      { name: 'Data', text: 'Database design, backups and dashboards that support decisions.', tools: 'PostgreSQL, MySQL, MongoDB, Power BI' },
-      { name: 'Automation', text: 'Removing repetitive data entry and bringing artificial intelligence into business processes.', tools: 'Python, ChatGPT, Claude, machine learning' },
-      { name: 'Application', text: 'Full development, from the data model to going live.', tools: 'Next.js, React, Node.js, Laravel, Docker' },
-      { name: 'Interface', text: 'Clear screens, designed first for phones and unstable connections.', tools: 'HTML, CSS, JavaScript, PWA' },
+    text: 'When an application is slow, the cause may be a cable, an access right or a query. I know how to look in all three places.',
+    next: 'See the projects',
+    groups: [
+      { ...fr.skills.groups[0], name: 'Networks and workstations', text: 'Fibre, cabling, Wi-Fi, video surveillance, accounts and access rights, user support.' },
+      { ...fr.skills.groups[1], name: 'Data, AI and deployment', text: 'Database design, backups, dashboards and automation of repetitive data entry.' },
+      { ...fr.skills.groups[2], name: 'Web applications', text: 'Full development, designed first for phones and unstable connections.' },
     ],
   },
   path: {
-    title: 'Background',
+    title: 'Experience and education',
     jobsTitle: 'Experience',
     jobs: [
       { when: 'Since February 2026', role: 'IT support engineer, IT assistant and system administrator', where: 'Human Resource Service Gabon (HSD), on assignment at Owendo Mineral Port', text: 'On-site and remote support, accounts and access rights, backups, oversight of network and video surveillance works, management of the SIM card fleet and reduction of its costs.' },
@@ -231,6 +229,8 @@ export const en = {
     langs: 'French (native), English and Spanish (intermediate).',
   },
   contact: {
+    rights: 'All rights reserved.',
+    made: 'Designed and built in Libreville',
     title: 'Let’s talk about your project or your team',
     text: 'A position to fill, an IT estate to put back in order, an application to create: tell me where it hurts.',
     whatsapp: 'Message me on WhatsApp',
@@ -240,5 +240,8 @@ export const en = {
     copyFail: 'Copy failed: please select the address',
     cv: 'View my CV',
     place: 'Libreville, Gabon',
+    mail: 'Email',
+    phone: 'Phone',
+    based: 'Based in',
   },
 };

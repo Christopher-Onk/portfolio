@@ -12,6 +12,7 @@ Site statique en français et en anglais, sans dépendance. Il faut seulement No
 - Changer le style : `src/style.css`
 - Changer le CV affiché : `src/cv.mjs`
 - Logos des technologies : `src/assets/logos/` (marques de leurs propriétaires respectifs)
+- Câble en 3D : `outils/cable3d.py` (Blender) et `outils/cable3d_finition.py`, images dans `src/assets/cable/`
 - Prévisualiser : `npm run build`, puis ouvrir `dist/index.html`
 
 Chaque envoi sur la branche `main` publie automatiquement le site.
