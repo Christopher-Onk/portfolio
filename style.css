@@ -1,0 +1,254 @@
+/* Gris clair, graphite et bleu de câble réseau. Fil conducteur : le câble qui sort du portrait. */
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  --light: #eff2f6;
+  --light-line: #ccd4de;
+  --dark: #14181f;
+  --dark-line: #343b47;
+  --muted: #49525f;
+  --on-dark: #bcc5d1;
+  --blue: #1457c4;
+  --blue-deep: #0e4196;
+  --panel: #c9d8ee;
+  --bar: 4rem;
+  /* Contenu limité à 74rem : au-delà, les marges grandissent */
+  --gutter: max(clamp(1.25rem, 5vw, 4rem), (100% - 74rem) / 2);
+  --space: clamp(3.5rem, 6.5vw, 5.5rem);
+  /* Largeur du portrait : le câble dessiné dessous et sa suite dans la page en dépendent */
+  --plug: min(21rem, 100vw - 2.5rem);
+  --unit: calc(var(--plug) / 416);
+  --t-small: .875rem;
+  --t-ui: .9375rem;
+  --t-h2: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; background: var(--light); }
+body { position: relative; font: 400 1rem/1.6 "Archivo", "Segoe UI", sans-serif; color: var(--dark); background: var(--light); text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; font-weight: 600; }
+h2 { max-width: 24em; font-size: var(--t-h2); letter-spacing: -.01em; }
+h3 { font-size: 1.1875rem; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.company :focus-visible, .contact :focus-visible, .cv-nav :focus-visible { outline-color: #fff; }
+main:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; padding: .75rem 1rem; background: #fff; color: var(--dark); }
+.skip:focus { top: 1rem; }
+.icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.head { max-width: 42rem; }
+.head p { margin-top: .85rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .5rem 1.35rem;
+  font-size: var(--t-ui); font-weight: 600; text-decoration: none; border: 1.5px solid transparent;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.btn-fill { background: var(--blue); color: #fff; }
+.btn-fill:hover { background: var(--blue-deep); }
+.btn-line { border-color: #6b7686; }
+.btn-line:hover { border-color: var(--blue); color: var(--blue); }
+.btn-light { background: #fff; color: var(--blue-deep); }
+.btn-light:hover { background: #dfe9fa; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--t-ui); font-weight: 600; color: var(--blue); text-underline-offset: .3em; }
+.link:hover { color: var(--dark); }
+
+/* En-tête */
+.top {
+  position: sticky; top: 0; z-index: 5; min-height: var(--bar); display: flex; align-items: center; gap: .75rem;
+  padding-inline: var(--gutter); background: #fff; border-bottom: 1px solid var(--light-line); white-space: nowrap;
+}
+.top a { text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; min-height: 2.75rem; margin-right: auto; font-weight: 600; }
+.mark { width: 1.75rem; height: 1.75rem; }
+.jack { fill: var(--blue); }
+.pins { stroke: #fff; stroke-width: 2; }
+.nav { display: none; }
+.lang { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; font-size: var(--t-ui); font-weight: 600; }
+.lang:hover { color: var(--blue); }
+.burger summary { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; list-style: none; }
+.burger summary::-webkit-details-marker { display: none; }
+.burger nav { position: absolute; inset: 100% 0 auto; display: grid; padding: .5rem var(--gutter) 1rem; background: #fff; border-bottom: 1px solid var(--light-line); }
+.burger nav a { display: flex; align-items: center; min-height: 3rem; border-bottom: 1px solid var(--light-line); }
+.burger nav a:last-child { border: 0; }
+.burger a[aria-current] { color: var(--blue); }
+
+/* Accueil : portrait dans une prise RJ45 */
+.hero { display: grid; gap: 2.5rem; padding: 2.5rem var(--gutter) 0; }
+.name { display: block; font-size: 1.0625rem; line-height: 1.4; color: var(--blue); }
+.role { display: block; font-size: 1.0625rem; line-height: 1.4; font-weight: 400; }
+.motto { display: block; margin-top: 1rem; font-size: clamp(1.75rem, 8.4vw, 2.75rem); line-height: 1.1; letter-spacing: -.015em; }
+.motto span { display: block; white-space: nowrap; }
+.narrow { font-stretch: 62%; }
+.large { font-stretch: 125%; }
+.lead { margin-top: 1.25rem; max-width: 34em; color: var(--muted); }
+.plug { width: var(--plug); }
+.portrait { position: relative; isolation: isolate; padding: 8% 3% 0; overflow: hidden; }
+.portrait::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--panel);
+  clip-path: polygon(0 100%, 0 42%, 11% 42%, 11% 21%, 22% 21%, 22% 0, 78% 0, 78% 21%, 89% 21%, 89% 42%, 100% 42%, 100% 100%);
+}
+/* Câble : rendu 3D (outils/cable3d.py), 416 unités de large */
+.wires { width: 100%; }
+
+/* Savoir-faire : le câble continue et traverse chaque couche jusqu'à l'écran */
+.layers { position: relative; padding: var(--space) var(--gutter); }
+.layers::before {
+  content: ""; position: absolute; top: 0; bottom: calc(var(--space) + 139 * var(--unit)); left: var(--gutter); width: calc(60 * var(--unit));
+  background: url("assets/cable/gaine.webp") 0 0 / 100% calc(330 * var(--unit)) no-repeat round;
+}
+.layers .head, .layer { position: relative; margin-left: calc(30 * var(--unit) + 2.25rem); }
+.layers .head p, .layer p { color: var(--muted); }
+.layer { display: grid; gap: 1.25rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--light-line); }
+/* Collier de fixation à la hauteur de chaque couche */
+.layer::before {
+  content: ""; position: absolute; top: calc(-15 * var(--unit)); left: calc(-30 * var(--unit) - 2.25rem); width: calc(60 * var(--unit)); height: calc(30 * var(--unit));
+  background: url("assets/cable/collier.webp") 0 0 / 100% 100% no-repeat;
+}
+.layer p { margin-top: .5rem; max-width: 34em; font-size: var(--t-ui); }
+/* La fiche RJ45 se branche sur le bouton */
+.outlet { display: flex; align-items: flex-start; }
+.outlet img { flex: none; width: calc(270 * var(--unit)); margin-right: calc(-46 * var(--unit)); }
+.outlet .btn { position: relative; margin-top: calc(74 * var(--unit) - 1.75rem); min-height: 3.5rem; padding-inline: 1rem; background: var(--dark); color: #fff; }
+.outlet .btn:hover { background: var(--blue-deep); }
+
+.tech { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.tech li { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--t-small); }
+.tech img { width: 1.25rem; height: 1.25rem; object-fit: contain; flex: none; }
+.layer .tech img { width: 1.5rem; height: 1.5rem; }
+.layer .tech { align-content: start; gap: .85rem 1.5rem; }
+.layer .tech li { font-size: var(--t-ui); }
+
+/* Réalisations */
+.work, .path { padding: var(--space) var(--gutter); background: #fff; }
+.work .head p { color: var(--muted); }
+.projects { display: grid; gap: clamp(3rem, 6vw, 5rem); margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.project { display: grid; gap: 1.5rem; align-items: center; }
+.shot img { width: 100%; border: 1px solid var(--light-line); }
+.project-text { font-size: var(--t-ui); }
+.project h3 { font-size: 1.375rem; margin: .15rem 0 .75rem; }
+.project h3 ~ p + p { margin-top: .6rem; }
+.sector { color: var(--blue); font-weight: 600; font-size: var(--t-small); }
+.points { margin-top: 1rem; }
+.points li { position: relative; padding: .2rem 0 .2rem 1.25rem; }
+.points li::before { content: ""; position: absolute; left: 0; top: .72em; width: .55rem; height: .55rem; background: var(--blue); }
+.project .tech { margin-top: 1.1rem; }
+.project .note { margin-top: .85rem; font-size: var(--t-small); color: var(--muted); }
+
+/* Parcours */
+.path { background: var(--light); }
+.row { display: grid; gap: 1.25rem; margin-top: 2.25rem; padding-top: 1.75rem; border-top: 2px solid var(--dark); }
+.job + .job { margin-top: 1.75rem; }
+.job h4 { font-size: 1.0625rem; }
+.where { margin: .3rem 0 .6rem; color: var(--muted); font-size: var(--t-ui); }
+.edu { display: grid; gap: 1.5rem 2.5rem; }
+.edu li { display: grid; align-content: start; justify-items: start; font-size: var(--t-ui); line-height: 1.45; }
+.edu strong { font-weight: 600; }
+.edu span { color: var(--muted); }
+
+/* Axiora Digital */
+.company { color: #fff; background: var(--dark); display: grid; gap: 2rem; align-items: center; padding: var(--space) var(--gutter); }
+.company > img { width: min(100%, 18rem); padding: 1.25rem 1.5rem; background: #fff; }
+.company h2 + p { margin-top: .85rem; max-width: 40em; color: var(--on-dark); }
+.offers { display: flex; flex-wrap: wrap; gap: .35rem 1.75rem; margin-top: 1.25rem; font-size: var(--t-ui); font-weight: 600; }
+
+/* Contact */
+.contact { display: grid; gap: 2.5rem; padding: var(--space) var(--gutter); background: var(--blue); color: #fff; }
+.contact h2 + p { margin: .85rem 0 1.5rem; max-width: 32em; }
+address { font-style: normal; border-top: 2px solid #fff; }
+address p { display: grid; grid-template-columns: 6rem 1fr; align-items: center; column-gap: 1rem; min-height: 3.25rem; border-bottom: 1px solid #6f9be3; font-weight: 600; }
+address p > span:first-child { font-size: var(--t-small); font-weight: 400; }
+address a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: .3em; overflow-wrap: anywhere; }
+.copy { grid-column: 2; justify-self: start; margin-bottom: .6rem; min-height: 2.75rem; padding: .5rem 1rem; font: inherit; font-size: var(--t-small); color: #fff; background: none; border: 1.5px solid #fff; cursor: pointer; }
+.copy:hover { background: #fff; color: var(--blue-deep); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding: 1.5rem var(--gutter); background: var(--dark); color: var(--on-dark); font-size: var(--t-small); }
+
+@media (min-width: 40rem) {
+  .edu { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 48rem) {
+  .hero { grid-template-columns: var(--plug) 1fr; align-items: center; }
+  .plug { order: -1; }
+  .hero-text { padding-bottom: 5rem; }
+  .motto { font-size: 2.25rem; }
+}
+
+@media (min-width: 64rem) {
+  :root { --plug: 25rem; }
+  .burger { display: none; }
+  .nav { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+  .nav a { display: inline-flex; align-items: center; height: var(--bar); font-size: var(--t-ui); border-block: 4px solid transparent; }
+  .nav a:hover { color: var(--blue); }
+  .nav a[aria-current] { border-bottom-color: var(--blue); }
+  .hero { gap: clamp(3rem, 7vw, 6.5rem); padding-top: 2rem; }
+  .motto { font-size: clamp(2.25rem, 3.6vw, 2.75rem); }
+  .layers .head, .layer { margin-left: calc(30 * var(--unit) + 4rem); }
+  .layer { grid-template-columns: 5fr 7fr; gap: 3.5rem; }
+  .layer::before { left: calc(-30 * var(--unit) - 4rem); }
+  .projects { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+  .project:nth-child(-n + 3) { grid-column: 1 / -1; grid-template-columns: 7fr 5fr; gap: 3.5rem; }
+  .project:nth-child(2) { grid-template-columns: 5fr 7fr; }
+  .project:nth-child(2) .shot { order: 1; }
+  .project:nth-child(n + 4) { align-content: start; }
+  .row { grid-template-columns: 16rem 1fr; gap: 3rem; }
+  .company { grid-template-columns: 18rem 1fr; gap: 4rem; }
+  .contact { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+}
+
+/* Page du CV : reprend la mise en page du CV papier */
+.cv-body { background: var(--dark); font-size: var(--t-ui); line-height: 1.5; padding-top: 0; }
+.cv-nav { color: #fff; max-width: 62rem; margin-inline: auto; padding: .5rem 1.25rem; display: flex; justify-content: space-between; }
+.cv-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-underline-offset: .3em; }
+.cv { color: #1d2747; max-width: 62rem; margin: 0 auto clamp(0rem, 4vw, 3rem); background: #fff; display: grid; }
+.cv header { background: #1f3a5c; color: #fff; padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem) 1.25rem; }
+.cv h1 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.cv-roles { margin-top: .4rem; color: #eabf6b; font-weight: 600; }
+.cv-contact { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: .25rem; }
+.cv-contact li, .cv-contact a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.cv-contact a { text-underline-offset: .3em; }
+.cv-main, .cv-side { padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem); }
+.cv-side { background: #f1f2f4; }
+.cv section + section { margin-top: 1.75rem; }
+.cv h2 { max-width: none; font-size: 1.0625rem; font-stretch: 100%; letter-spacing: 0; padding-bottom: .35rem; margin-bottom: .75rem; border-bottom: 1.5px solid #c8963e; color: #1f3a5c; }
+.cv h3 { font-size: var(--t-ui); line-height: 1.35; color: #1f3a5c; text-wrap: pretty; }
+.cv-side h3 { margin: 1rem 0 .4rem; }
+.cv .tech li { padding: 0; border: 0; background: none; }
+.cv-side .tech { gap: .4rem .9rem; }
+.cv-side .tech + p { margin-top: .5rem; }
+.cv-main p + p { margin-top: .5rem; }
+.cv-main article + article { margin-top: 1.5rem; }
+.cv-main .cv-where { margin: .15rem 0 .5rem; color: #54485a; }
+.cv-main li { position: relative; padding-left: 1.1rem; margin-top: .3rem; }
+.cv-main li::before { content: ""; position: absolute; left: 0; top: .5em; width: .4rem; height: .4rem; background: #c8963e; }
+.cv-edu li { display: grid; }
+.cv-edu li + li { margin-top: .65rem; }
+.cv-edu strong { font-weight: 600; }
+.cv-edu span { color: #54485a; }
+@media (min-width: 48rem) {
+  .cv { grid-template-columns: 34% 1fr; }
+  .cv header { grid-column: 1 / -1; }
+  .cv-side { order: 1; padding-right: 1.5rem; }
+  .cv-main { order: 2; padding-left: 1.75rem; }
+}
+/* Consultation en ligne seulement : l'impression et « Enregistrer en PDF » ne sortent pas le CV */
+@media print {
+  .cv-body > * { display: none; }
+  .cv-body::after { content: attr(data-print); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
