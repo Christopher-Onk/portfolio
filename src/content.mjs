@@ -23,6 +23,7 @@ export const fr = {
   description:
     "Ingénieur IT support et développeur web à Libreville, Gabon. Réseaux, postes et comptes d'un site portuaire, et applications web conçues pour des métiers réels.",
   skip: 'Aller au contenu',
+  newTab: '(nouvel onglet)',
   nav: { work: 'Réalisations', skills: 'Savoir-faire', path: 'Parcours', contact: 'Contact', label: 'Navigation principale' },
   other: { label: 'English', short: 'EN', lang: 'en' },
   hero: {
@@ -104,8 +105,8 @@ export const fr = {
     title: 'Parcours',
     jobsTitle: 'Expérience',
     jobs: [
-      { when: "2026, aujourd'hui", role: 'Ingénieur IT support et administrateur réseau', where: 'Human Resource Service Gabon (HSD), en mission à Owendo Mineral Port', text: "Support sur site et à distance, comptes et droits d'accès, sauvegardes, supervision des travaux réseau et de la vidéosurveillance, gestion de la flotte de cartes SIM et réduction de ses coûts." },
-      { when: '2025 à 2026', role: 'Stagiaire IT support, un an', where: 'Owendo Mineral Port, groupe Arise', text: 'Assistance de premier niveau, installation des postes, migration vers le domaine Active Directory, configuration réseau et maintenance préventive.' },
+      { when: "Depuis février 2026", role: 'Ingénieur IT support et administrateur réseau', where: 'Human Resource Service Gabon (HSD), en mission à Owendo Mineral Port', text: "Support sur site et à distance, comptes et droits d'accès, sauvegardes, supervision des travaux réseau et de la vidéosurveillance, gestion de la flotte de cartes SIM et réduction de ses coûts." },
+      { when: 'Février 2025 à février 2026', role: 'Stagiaire IT support, un an', where: 'Owendo Mineral Port, groupe Arise', text: 'Assistance de premier niveau, installation des postes, migration vers le domaine Active Directory, configuration réseau et maintenance préventive.' },
     ],
     eduTitle: 'Formation',
     edu: [
@@ -137,6 +138,7 @@ export const en = {
   description:
     'IT support engineer and web developer in Libreville, Gabon. Networks, workstations and accounts for a port site, and web applications designed for real jobs.',
   skip: 'Skip to content',
+  newTab: '(new tab)',
   nav: { work: 'Work', skills: 'Skills', path: 'Background', contact: 'Contact', label: 'Main navigation' },
   other: { label: 'Français', short: 'FR', lang: 'fr' },
   hero: {
@@ -215,8 +217,8 @@ export const en = {
     title: 'Background',
     jobsTitle: 'Experience',
     jobs: [
-      { when: '2026, today', role: 'IT support engineer and network administrator', where: 'Human Resource Service Gabon (HSD), on assignment at Owendo Mineral Port', text: 'On-site and remote support, accounts and access rights, backups, oversight of network and video surveillance works, management of the SIM card fleet and reduction of its costs.' },
-      { when: '2025 to 2026', role: 'IT support intern, one year', where: 'Owendo Mineral Port, Arise Group', text: 'First-level support, workstation installation, migration to the Active Directory domain, network configuration and preventive maintenance.' },
+      { when: 'Since February 2026', role: 'IT support engineer and network administrator', where: 'Human Resource Service Gabon (HSD), on assignment at Owendo Mineral Port', text: 'On-site and remote support, accounts and access rights, backups, oversight of network and video surveillance works, management of the SIM card fleet and reduction of its costs.' },
+      { when: 'February 2025 to February 2026', role: 'IT support intern, one year', where: 'Owendo Mineral Port, Arise Group', text: 'First-level support, workstation installation, migration to the Active Directory domain, network configuration and preventive maintenance.' },
     ],
     eduTitle: 'Education',
     edu: [

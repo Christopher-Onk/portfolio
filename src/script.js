@@ -22,3 +22,18 @@ if (button && navigator.clipboard) {
     }, 2500);
   });
 }
+
+// Signale dans le menu la section en cours de lecture.
+const links = new Map(
+  [...document.querySelectorAll('.bar a')].map((a) => [document.querySelector(a.hash), a]),
+);
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) links.get(target).setAttribute('aria-current', 'true');
+      else links.get(target).removeAttribute('aria-current');
+    }
+  },
+  { rootMargin: '-45% 0px -55% 0px' },
+);
+for (const section of links.keys()) observer.observe(section);

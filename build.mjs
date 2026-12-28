@@ -25,7 +25,7 @@ const project = (p, t, root, big) => `
           <p>${esc(p.answer)}</p>
           ${p.points ? `<ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
           <p class="stack"><span>${esc(t.work.built)}</span> ${esc(p.stack)}</p>
-          ${p.link ? `<p><a class="link" href="${attr(p.link.href)}" rel="noopener" target="_blank">${esc(p.link.label)}</a></p>` : ''}
+          ${p.link ? `<p><a class="link" href="${attr(p.link.href)}" rel="noopener" target="_blank">${esc(p.link.label)}<span class="sr"> ${esc(t.newTab)}</span></a></p>` : ''}
         </div>
       </article>`;
 
@@ -74,22 +74,18 @@ function page(t) {
 </head>
 <body>
   <a class="skip" href="#contenu">${esc(t.skip)}</a>
+  <header class="top">
+    <a class="name" href="${t.lang === 'fr' ? 'index.html' : '../en/index.html'}">Karl Christopher <span>Obanga Ngolissa</span></a>
+    <a class="lang" href="${otherHref}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a>
+  </header>
+
+  <main id="contenu" tabindex="-1">
   <div class="hero">
     <picture class="hero-photo">
       <source media="(min-width: 60rem)" srcset="${root}assets/hero.webp">
       <img src="${root}assets/portrait.webp" width="900" height="1150" alt="${esc(t.hero.alt)}" fetchpriority="high">
     </picture>
-    <header class="top">
-      <a class="name" href="#contenu">Karl Christopher <span>Obanga Ngolissa</span></a>
-      <nav aria-label="${esc(t.nav.label)}">
-        <a class="wide" href="#realisations">${esc(t.nav.work)}</a>
-        <a class="wide" href="#savoir-faire">${esc(t.nav.skills)}</a>
-        <a class="wide" href="#parcours">${esc(t.nav.path)}</a>
-        <a href="#contact">${esc(t.nav.contact)}</a>
-        <a class="lang" href="${otherHref}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a>
-      </nav>
-    </header>
-    <div class="hero-text" id="contenu" tabindex="-1">
+    <div class="hero-text">
       <h1><span class="narrow">${esc(t.hero.line1)}</span> <span class="large">${esc(t.hero.line2)}</span></h1>
       <p>${esc(t.hero.text)}</p>
       <div class="actions">
@@ -99,7 +95,13 @@ function page(t) {
     </div>
   </div>
 
-  <main>
+    <nav class="bar" aria-label="${esc(t.nav.label)}">
+      <a href="#realisations">${esc(t.nav.work)}</a>
+      <a href="#savoir-faire">${esc(t.nav.skills)}</a>
+      <a href="#parcours">${esc(t.nav.path)}</a>
+      <a href="#contact">${esc(t.nav.contact)}</a>
+    </nav>
+
     <section class="work" id="realisations">
       <div class="intro">
         <h2>${esc(t.work.title)}</h2>
@@ -149,22 +151,21 @@ function page(t) {
         <div>
           <h3 class="sub">${esc(t.path.eduTitle)}</h3>
           <ul class="edu">
-            ${t.path.edu.map((e) => `<li><strong>${esc(e.name)}</strong>${e.where ? `<span>${esc(e.where)}</span>` : ''}${e.href ? `<a class="link" href="${attr(e.href)}" target="_blank" rel="noopener" aria-label="${esc(t.path.verify)} : ${esc(e.name)}">${esc(t.path.verify)}</a>` : ''}</li>`).join('\n            ')}
+            ${t.path.edu.map((e) => `<li><strong>${esc(e.name)}</strong>${e.where ? `<span>${esc(e.where)}</span>` : ''}${e.href ? `<a class="link" href="${attr(e.href)}" target="_blank" rel="noopener">${esc(t.path.verify)}<span class="sr"> ${esc(e.name)} ${esc(t.newTab)}</span></a>` : ''}</li>`).join('\n            ')}
           </ul>
           <h3 class="sub">${esc(t.path.langTitle)}</h3>
           <p>${esc(t.path.langs)}</p>
         </div>
       </div>
     </section>
-  </main>
 
-  <footer class="contact" id="contact">
+  <section class="contact" id="contact">
     <h2>${esc(t.contact.title)}</h2>
     <div class="contact-grid">
       <div>
         <p class="lead">${esc(t.contact.text)}</p>
         <div class="actions">
-          <a class="btn btn-yellow" href="${attr(wa)}" target="_blank" rel="noopener">${esc(t.contact.whatsapp)}</a>
+          <a class="btn btn-yellow" href="${attr(wa)}" target="_blank" rel="noopener">${esc(t.contact.whatsapp)}<span class="sr"> ${esc(t.newTab)}</span></a>
           <a class="btn btn-line" href="${root}${contact.cv}" download>${esc(t.contact.cv)}</a>
         </div>
       </div>
@@ -176,7 +177,8 @@ function page(t) {
       </address>
     </div>
     <p class="sr" role="status" aria-live="polite"></p>
-  </footer>
+  </section>
+  </main>
 </body>
 </html>
 `.replace(/^\s*\n/gm, '');
